@@ -2,46 +2,47 @@
 <html lang="cs"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vixens Cabaret | Noční klub a show v Los Santos</title>
-<meta name="description" content="Vixens je honosný kabaret a noční klub v Los Santos. Show, šampaňské, VIP lóže a soukromé večery.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦊%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Vixens je noční klub a kabaret v Los Santos. Show, koktejly, VIP lóže a soukromé akce.">
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head><body>
-<div id="curtains"><i class="cl"></i><i class="cr"></i></div>
-<canvas id="dust"></canvas><div id="spot"></div>
-<nav><a href="#top" class="mark">Vixens</a><div><a href="#show">Show</a><a href="#bar">Bar</a><a href="#vip">VIP</a><a href="#pravidla">Pravidla</a><a href="#rezervace" class="nb">Rezervace</a></div></nav>
+<div class="grain"></div>
+<nav><a href="#top" class="brand"><img src="img/logo.png" alt="" onerror="this.remove()"><span>VIXENS</span></a>
+<div class="links"><a href="#show">Show</a><a href="#bar">Bar</a><a href="#vip">VIP</a><a href="#pravidla">Pravidla</a><a href="#rezervace">Rezervace</a></div></nav>
 
-<header id="top"><div class="beam b1"></div><div class="beam b2"></div>
-<div class="frame bulbs">
-<svg class="fox" viewBox="0 0 120 100" aria-hidden="true"><path d="M8 6l30 22c14-6 30-6 44 0L112 6l-6 44c0 28-20 46-46 46S14 78 14 50z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M38 58l10 8h24l10-8M60 66v14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="48" r="4" fill="currentColor"/><circle cx="78" cy="48" r="4" fill="currentColor"/></svg>
-<p class="script">Los Santos po půlnoci</p>
-<h1 class="neon">VIXENS</h1>
-<p class="lead">Kabaret, šampaňské a noc, která se neopakuje.</p>
-<div class="cta"><a class="btn gold" href="#rezervace">Rezervovat lóži</a><a class="btn" href="#show">Dnešní program</a></div></div></header>
+<header id="top"><div class="aurora"><i></i><i></i><i></i></div>
+<div class="hero">
+<img class="logo" src="img/logo.png" alt="Vixens" onerror="this.remove()">
+<p class="kick">Cabaret &amp; Bar · Los Santos</p>
+<h1>VIXENS</h1>
+<p class="lead">Neon, hudba a noc, na kterou se nezapomíná.</p>
+<div class="cta"><a class="btn fill" href="#rezervace">Rezervovat lóži</a><a class="btn" href="#show">Program</a></div></div>
+<a href="#o-nas" class="scroll" aria-label="Dolů"></a></header>
 
-<div class="ticker"><div><span>Živé show každý večer ✦ Šampaňské ✦ VIP lóže ✦ Soukromé akce ✦ Dresscode: večerní ✦ </span><span>Živé show každý večer ✦ Šampaňské ✦ VIP lóže ✦ Soukromé akce ✦ Dresscode: večerní ✦ </span></div></div>
+<section id="o-nas" class="two"><div><h2>Noc patří <em>nám</em></h2>
+<p>Vixens je podnik, kde se šik potkává s odvahou. Živé show, signature koktejly, soukromé lóže a tým, který z obyčejného večera udělá událost.</p>
+<p>Přijďte si užít atmosféru, která v Los Santos nemá obdobu.</p></div>
+<blockquote>„Každý večer je premiéra.“</blockquote></section>
 
-<section class="two"><div><h2>Vítejte v <i>našem</i> světě</h2><p>Vixens je místo, kde se rudý samet potkává s neonem. Pódium, které žije, bar, který zná vaši oblíbenou chuť, a lóže, ze kterých vidíte všechno a vás nikdo.</p><p>Žádný večer nevypadá stejně, protože každý má svou show, svou hudbu a své hosty.</p></div>
-<blockquote><span class="script">Každý večer</span>je premiéra.</blockquote></section>
+<section id="show" class="alt"><h2>Program <em>show</em></h2><div class="grid" id="events"></div></section>
 
-<section id="show" class="velvet"><h2 class="c">Program <i>show</i></h2><div class="grid" id="events"></div></section>
+<section id="bar"><h2>Nápojový <em>lístek</em></h2><div class="tabs" id="tabs"></div><div id="menu"></div></section>
 
-<section id="bar"><h2 class="c">Nápojový <i>lístek</i></h2><div class="tabs" id="tabs"></div><div class="menu deco" id="menu"></div></section>
+<section id="vip" class="alt"><h2>Lóže a <em>pronájem</em></h2><div class="grid">
+<div class="card"><h3>Stůl</h3><div class="price">od $1 500</div><p>Stůl u pódia pro 2 až 6 hostů, obsluha a welcome drink.</p></div>
+<div class="card hot"><h3>VIP lóže</h3><div class="price">od $5 000</div><p>Soukromá lóže s vlastní obsluhou a výhledem na pódium.</p></div>
+<div class="card"><h3>Celý podnik</h3><div class="price">na dotaz</div><p>Narozeniny, oslavy, firemní večery. Vixens jen pro vás.</p></div></div></section>
 
-<section id="vip" class="velvet"><h2 class="c">Lóže a <i>soukromé večery</i></h2><div class="grid tiers">
-<div class="card"><h3>Stůl u pódia</h3><b class="pr">od $1 500</b><p>Pro 2 až 6 hostů, welcome drink a vlastní obsluha.</p></div>
-<div class="card hot"><h3>VIP lóže</h3><b class="pr">od $5 000</b><p>Zastřené soukromí, láhev v ceně a výhled přímo na pódium.</p></div>
-<div class="card"><h3>Celý podnik</h3><b class="pr">na domluvě</b><p>Narozeniny, oslavy, firemní večery. Vixens jen pro vás.</p></div></div></section>
+<section id="pravidla" class="two"><div><h2>Dress<em>code</em></h2><p>Večerní outfit, barvy noci a odvaha. Sportovní oblečení a maskování identity nejsou vítány.</p></div>
+<ul class="rules"><li>Respekt k personálu i hostům je základ.</li><li>Žádné zbraně uvnitř.</li><li>Focení jen se souhlasem vedení.</li><li>Nevhodné chování znamená vyvedení ven.</li><li>Vedení může odmítnout vstup.</li></ul></section>
 
-<section id="pravidla" class="two"><div><h2>Dress<i>code</i></h2><p>Večerní outfit, barvy noci a sebevědomí. Sportovní oblečení a maskování identity u nás nejsou vítány.</p></div>
-<ul class="rules"><li>Respekt k personálu a hostům je základ.</li><li>Zbraně patří před dveře.</li><li>Focení jen se souhlasem vedení.</li><li>Nevhodné chování končí vyvedením ven.</li><li>Vedení může odmítnout vstup bez udání důvodu.</li></ul></section>
-
-<section id="rezervace" class="velvet"><h2 class="c">Rezervace <i>lóže</i></h2><p class="c sm">Vyplňte údaje, zkopírujte zprávu a pošlete ji vedení do ticketu.</p>
-<form id="f" class="deco"><div class="row"><label>Jméno postavy<input id="n" required></label><label>Počet hostů<input id="g" type="number" min="1" max="60" value="4"></label></div>
+<section id="rezervace" class="alt"><h2>Rezervace</h2><p class="sm">Vyplňte údaje, zkopírujte zprávu a pošlete ji vedení do ticketu.</p>
+<form id="f"><div class="row"><label>Jméno postavy<input id="n" required></label><label>Počet hostů<input id="g" type="number" min="1" max="60" value="4"></label></div>
 <div class="row"><label>Co chcete<select id="t"><option>Stůl</option><option>VIP lóže</option><option>Celý podnik</option></select></label><label>Termín<input id="d" placeholder="sobota 21:00"></label></div>
 <label>Poznámka<textarea id="m" rows="3"></textarea></label>
-<button class="btn gold" type="submit">Vytvořit zprávu</button><pre id="out"></pre><button class="btn" type="button" id="cp" hidden>Kopírovat zprávu</button></form></section>
+<button class="btn fill" type="submit">Vytvořit zprávu</button><pre id="out"></pre><button class="btn" type="button" id="cp" hidden>Kopírovat zprávu</button></form></section>
 
-<footer><p class="script">Vixens Cabaret</p><p>Los Santos, otevřeno od soumraku do svítání</p></footer>
-<script src="script.js"></script></body></html>
+<footer><span class="brand"><span>VIXENS</span></span><p>Los Santos · otevřeno od soumraku do svítání</p></footer>
+<div id="spot"></div><script src="script.js"></script></body></html>

@@ -13,3 +13,6 @@ Statický web servírovaný malým Node serverem (bez závislostí).
 - Texty, ceny, program: `public/index.html` a pole `EV` / `M` v `public/script.js`.
 - Fotky a logo dej do `public/img/` a odkazuj na `/img/nazev.jpg`.
 - Barvy: proměnné na začátku `public/style.css`.
+
+## Logo
+Nahraj logo jako `public/img/logo.png` (nejlépe průhledné PNG). Zobrazí se v menu, v hero sekci i jako ikona záložky. Bez souboru se zobrazí jen textový nápis.
