@@ -1,48 +1,183 @@
 <!DOCTYPE html>
-<html lang="cs"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vixens Cabaret | Noční klub a show v Los Santos</title>
 <meta name="description" content="Vixens je noční klub a kabaret v Los Santos. Show, koktejly, VIP lóže a soukromé akce.">
 <link rel="icon" href="img/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-</head><body>
-<div class="grain"></div>
-<nav><a href="#top" class="brand"><img src="img/logo.png" alt="" onerror="this.remove()"><span>VIXENS</span></a>
-<div class="links"><a href="#show">Show</a><a href="#bar">Bar</a><a href="#vip">VIP</a><a href="#pravidla">Pravidla</a><a href="#rezervace">Rezervace</a></div></nav>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0610;--bg2:#140a1c;--card:#1a0f24;--line:#3a2250;--tx:#f3e9f7;--mut:#a995b6;--pink:#ff2e93;--vio:#8a3ffc;--gold:#e9c46a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Jost',system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;margin:0;line-height:1.1}
+em{color:var(--pink);font-style:italic}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(11,6,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{font-family:'Bodoni Moda',Georgia,serif;font-size:22px;letter-spacing:.12em;color:var(--pink);text-shadow:0 0 14px rgba(255,46,147,.7)}
+.links{display:flex;gap:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;overflow-x:auto}
+.links a{color:var(--mut);white-space:nowrap}.links a:hover{color:var(--tx)}
+.btn{display:inline-block;padding:13px 28px;border:1px solid var(--pink);color:var(--tx);background:transparent;font:500 13px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:.25s;box-shadow:0 0 18px rgba(255,46,147,.25)}
+.btn:hover,.btn.fill{background:var(--pink);box-shadow:0 0 28px rgba(255,46,147,.6)}
+.hero{min-height:88vh;display:flex;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 20%,rgba(138,63,252,.35),transparent 60%),radial-gradient(ellipse at 20% 90%,rgba(255,46,147,.28),transparent 55%),var(--bg)}
+.hero h1{font-size:clamp(56px,13vw,150px);letter-spacing:.06em;color:var(--pink);text-shadow:0 0 12px rgba(255,46,147,.9),0 0 50px rgba(255,46,147,.55);animation:flick 5s infinite}
+.hero p.sub{letter-spacing:.35em;text-transform:uppercase;font-size:13px;color:var(--gold);margin:0 0 18px}
+.hero p.tag{max-width:520px;margin:22px auto 34px;color:var(--mut);font-size:18px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.6}94%{opacity:1}96%{opacity:.75}}
+section{padding:84px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.eyebrow{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+h2{font-size:clamp(34px,6vw,56px);margin-bottom:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.quote{font-family:'Bodoni Moda',Georgia,serif;font-style:italic;font-size:26px;border-left:2px solid var(--pink);padding-left:22px;color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px;transition:.25s}
+.card:hover{border-color:var(--pink);transform:translateY(-3px)}
+.card h3{font-size:22px;margin-bottom:8px}.card p{margin:0;color:var(--mut);font-size:15px}
+.date{font:500 12px 'Jost';letter-spacing:.2em;color:var(--pink);text-transform:uppercase;margin-bottom:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tab{background:none;border:1px solid var(--line);color:var(--mut);padding:9px 18px;font:400 13px 'Jost';letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.tab.on{border-color:var(--pink);color:var(--tx);background:rgba(255,46,147,.12)}
+.item{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item b{font-weight:500;font-size:17px}.item span.d{display:block;color:var(--mut);font-size:14px}.item .p{color:var(--gold);white-space:nowrap}
+.tiers .card{text-align:center}.tiers .price{font-family:'Bodoni Moda',serif;font-size:34px;color:var(--gold);margin:10px 0}
+.tiers .card.hot{border-color:var(--pink);box-shadow:0 0 30px rgba(255,46,147,.2)}
+ul.rules{list-style:none;padding:0;margin:0}ul.rules li{padding:11px 0 11px 28px;position:relative;border-bottom:1px solid var(--line);color:var(--mut)}
+ul.rules li::before{content:"♦";position:absolute;left:0;color:var(--pink)}
+form{display:grid;gap:14px;max-width:620px}
+label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);display:grid;gap:6px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);color:var(--tx);padding:13px;font:300 16px 'Jost',sans-serif;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--pink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#out{display:none;background:var(--card);border:1px solid var(--pink);padding:18px;white-space:pre-wrap;font-size:15px;margin-top:6px}
+footer{padding:40px 0 60px;text-align:center;color:var(--mut);font-size:13px;letter-spacing:.14em;border-top:1px solid var(--line)}
+@media(max-width:760px){.two,.row{grid-template-columns:1fr}.links{gap:16px}section{padding:60px 0}}
 
-<header id="top"><div class="aurora"><i></i><i></i><i></i></div>
-<div class="hero">
-<img class="logo" src="img/logo.png" alt="Vixens" onerror="this.remove()">
-<p class="kick">Cabaret &amp; Bar · Los Santos</p>
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+#spot{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(420px at var(--x,50%) var(--y,30%),rgba(255,46,147,.08),transparent 70%)}
+.logo{display:flex;align-items:center;gap:10px}.logo img{height:34px}
+.hero{position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.45;animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
+.hero::before{background:var(--vio);top:-10%;left:5%}.hero::after{background:var(--pink);bottom:-15%;right:4%;animation-delay:-7s}
+@keyframes drift{to{transform:translate(70px,-50px) scale(1.2)}}
+.hero .wrap{position:relative;z-index:2}.hero-logo{height:clamp(90px,15vw,140px);margin-bottom:14px;filter:drop-shadow(0 0 22px rgba(255,46,147,.6))}
+.hero h1{padding-left:.06em}
+.line{width:120px;height:1px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-block:1px solid var(--line);background:var(--bg2)}
+.stats div{padding:26px 16px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:500 30px 'Bodoni Moda',serif;color:var(--gold)}.stats span{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:210px;gap:14px}
+.gal div{position:relative;border:1px solid var(--line);background-size:cover;background-position:center;overflow:hidden;transition:.4s}
+.gal div:first-child{grid-row:span 2}.gal div:hover{border-color:var(--pink);box-shadow:0 0 40px -10px var(--pink)}
+.gal span{position:absolute;left:16px;bottom:12px;font:italic 500 20px 'Bodoni Moda',serif;text-shadow:0 2px 12px #000}
+.g1{background-image:url(img/g1.jpg),linear-gradient(160deg,#3a0f5c,#ff2e93 130%)}.g2{background-image:url(img/g2.jpg),linear-gradient(160deg,#1a0f24,#8a3ffc)}
+.g3{background-image:url(img/g3.jpg),linear-gradient(160deg,#2a0a1e,#e9c46a 160%)}.g4{background-image:url(img/g4.jpg),linear-gradient(160deg,#0f0816,#ff2e93)}.g5{background-image:url(img/g5.jpg),linear-gradient(160deg,#1c0b2e,#ff7a3c 170%)}
+.team{text-align:center}.mono{width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font:500 34px 'Bodoni Moda',serif;color:var(--gold);border:1px solid var(--gold);background:radial-gradient(circle,rgba(255,46,147,.25),transparent 70%);box-shadow:0 0 30px -6px var(--pink)}
+.team small{color:var(--pink);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font:500 22px 'Bodoni Moda',serif;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--pink);font-size:26px}details[open] summary::after{content:"–"}details p{color:var(--mut);margin:12px 0 0;max-width:640px}
+.faq{max-width:760px}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.gal div:first-child{grid-column:span 2;grid-row:span 1}.links{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#top" class="logo"><img src="img/logo.png" alt="" onerror="this.remove()">VIXENS</a>
+<div class="links"><a href="#show">Show</a><a href="#galerie">Galerie</a><a href="#bar">Bar</a><a href="#vip">VIP</a><a href="#tym">Tým</a><a href="#pravidla">Pravidla</a><a href="#rezervace">Rezervace</a></div></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<img class="hero-logo" src="img/logo.png" alt="Vixens" onerror="this.remove()">
+<p class="sub">Cabaret &middot; Bar &middot; Los Santos</p>
 <h1>VIXENS</h1>
-<p class="lead">Neon, hudba a noc, na kterou se nezapomíná.</p>
-<div class="cta"><a class="btn fill" href="#rezervace">Rezervovat lóži</a><a class="btn" href="#show">Program</a></div></div>
-<a href="#o-nas" class="scroll" aria-label="Dolů"></a></header>
+<p class="tag">Neon, hudba a noc, na kterou se nezapomíná. Vítejte tam, kde Los Santos nikdy nezhasíná.</p>
+<div class="cta"><a class="btn fill" href="#rezervace">Rezervovat lóži</a><a class="btn" href="#show">Program</a></div>
+<div class="line"></div></div></header>
+<div class="stats"><div><b>20:00</b><span>Otevíráme</span></div><div><b>Denně</b><span>Živé show</span></div><div><b>8</b><span>VIP lóží</span></div><div><b>200+</b><span>Druhů nápojů</span></div></div>
 
-<section id="o-nas" class="two"><div><h2>Noc patří <em>nám</em></h2>
-<p>Vixens je podnik, kde se šik potkává s odvahou. Živé show, signature koktejly, soukromé lóže a tým, který z obyčejného večera udělá událost.</p>
+<section id="o-nas"><div class="wrap two">
+<div><div class="eyebrow">O nás</div><h2>Noc patří <em>nám</em></h2>
+<p>Vixens je podnik, kde se šik potkává s odvahou. Živé show, signature koktejly, soukromé lóže a tým, který ví, jak udělat z obyčejného večera událost.</p>
 <p>Přijďte si užít atmosféru, která v Los Santos nemá obdobu.</p></div>
-<blockquote>„Každý večer je premiéra.“</blockquote></section>
+<div class="quote">„Každý večer je premiéra.“</div>
+</div></section>
 
-<section id="show" class="alt"><h2>Program <em>show</em></h2><div class="grid" id="events"></div></section>
+<section id="galerie"><div class="wrap"><div class="eyebrow">Galerie</div><h2>Atmosféra <em>Vixens</em></h2>
+<div class="gal"><div class="g1"><span>Hlavní pódium</span></div><div class="g2"><span>Bar</span></div><div class="g3"><span>VIP lóže</span></div><div class="g4"><span>Taneční sál</span></div><div class="g5"><span>Salonek</span></div></div></div></section>
+<section class="alt" id="show"><div class="wrap">
+<div class="eyebrow">Program</div><h2>Plánované <em>show</em></h2>
+<div class="grid" id="events"></div>
+</div></section>
 
-<section id="bar"><h2>Nápojový <em>lístek</em></h2><div class="tabs" id="tabs"></div><div id="menu"></div></section>
+<section id="bar"><div class="wrap">
+<div class="eyebrow">Bar</div><h2>Nápojový <em>lístek</em></h2>
+<div class="tabs" id="tabs"></div><div id="menu"></div>
+</div></section>
 
-<section id="vip" class="alt"><h2>Lóže a <em>pronájem</em></h2><div class="grid">
+<section class="alt" id="vip"><div class="wrap">
+<div class="eyebrow">VIP &amp; soukromé akce</div><h2>Lóže a <em>pronájem</em></h2>
+<div class="grid tiers">
 <div class="card"><h3>Stůl</h3><div class="price">od $1 500</div><p>Stůl u pódia pro 2 až 6 hostů, obsluha a welcome drink.</p></div>
-<div class="card hot"><h3>VIP lóže</h3><div class="price">od $5 000</div><p>Soukromá lóže s vlastní obsluhou a výhledem na pódium.</p></div>
-<div class="card"><h3>Celý podnik</h3><div class="price">na dotaz</div><p>Narozeniny, oslavy, firemní večery. Vixens jen pro vás.</p></div></div></section>
+<div class="card hot"><h3>VIP lóže</h3><div class="price">od $5 000</div><p>Soukromá lóže se samostatnou obsluhou a vlastním výhledem na pódium.</p></div>
+<div class="card"><h3>Celý podnik</h3><div class="price">na dotaz</div><p>Narozeniny, oslavy, firemní večery. Vixens jen pro vás a vaše hosty.</p></div>
+</div></div></section>
 
-<section id="pravidla" class="two"><div><h2>Dress<em>code</em></h2><p>Večerní outfit, barvy noci a odvaha. Sportovní oblečení a maskování identity nejsou vítány.</p></div>
-<ul class="rules"><li>Respekt k personálu i hostům je základ.</li><li>Žádné zbraně uvnitř.</li><li>Focení jen se souhlasem vedení.</li><li>Nevhodné chování znamená vyvedení ven.</li><li>Vedení může odmítnout vstup.</li></ul></section>
+<section id="tym"><div class="wrap"><div class="eyebrow">Tým</div><h2>Naše <em>Vixens</em></h2><div class="grid" id="team"></div></div></section>
+<section id="pravidla"><div class="wrap two">
+<div><div class="eyebrow">Dresscode</div><h2>Přijďte <em>ve stylu</em></h2>
+<p>Doporučujeme večerní outfit, barvy noci a odvahu. Sportovní oblečení, masky a maskování identity nejsou vítány.</p></div>
+<div><div class="eyebrow">Pravidla</div>
+<ul class="rules"><li>Respekt k personálu i hostům je základ.</li><li>Žádné zbraně uvnitř podniku.</li><li>Focení a nahrávání jen se souhlasem vedení.</li><li>Nevhodné chování znamená okamžité vyvedení.</li><li>Vedení si vyhrazuje právo odmítnout vstup.</li></ul></div>
+</div></section>
 
-<section id="rezervace" class="alt"><h2>Rezervace</h2><p class="sm">Vyplňte údaje, zkopírujte zprávu a pošlete ji vedení do ticketu.</p>
-<form id="f"><div class="row"><label>Jméno postavy<input id="n" required></label><label>Počet hostů<input id="g" type="number" min="1" max="60" value="4"></label></div>
-<div class="row"><label>Co chcete<select id="t"><option>Stůl</option><option>VIP lóže</option><option>Celý podnik</option></select></label><label>Termín<input id="d" placeholder="sobota 21:00"></label></div>
-<label>Poznámka<textarea id="m" rows="3"></textarea></label>
-<button class="btn fill" type="submit">Vytvořit zprávu</button><pre id="out"></pre><button class="btn" type="button" id="cp" hidden>Kopírovat zprávu</button></form></section>
+<section id="faq"><div class="wrap"><div class="eyebrow">Otázky</div><h2>Často <em>kladené</em></h2><div class="faq">
+<details><summary>Musím rezervovat předem?</summary><p>Ke stolu a do lóže doporučujeme rezervaci. Vstup do klubu je možný i bez ní, podle aktuální kapacity.</p></details>
+<details><summary>Jaký je dresscode?</summary><p>Večerní outfit. Sportovní oblečení a maskování identity nejsou vítány.</p></details>
+<details><summary>Dá se pronajmout celý podnik?</summary><p>Ano. Napište nám do ticketu datum, počet hostů a představu večera.</p></details>
+</div></div></section>
+<section class="alt" id="rezervace"><div class="wrap">
+<div class="eyebrow">Rezervace</div><h2>Zajistěte si <em>místo</em></h2>
+<p style="max-width:560px;color:var(--mut)">Vyplňte formulář, zkopírujte hotovou zprávu a pošlete ji vedení přes ticket. Odpovíme co nejdřív.</p>
+<form id="f">
+<div class="row"><label>Jméno postavy<input id="n" required placeholder="Jméno Příjmení"></label>
+<label>Počet hostů<input id="g" type="number" min="1" max="60" value="4"></label></div>
+<div class="row"><label>Typ<select id="t"><option>Stůl</option><option>VIP lóže</option><option>Celý podnik</option></select></label>
+<label>Termín<input id="d" placeholder="např. sobota 21:00"></label></div>
+<label>Poznámka<textarea id="m" rows="3" placeholder="Oslava, speciální přání..."></textarea></label>
+<button class="btn fill" type="submit">Připravit zprávu</button>
+<div id="out"></div><button class="btn" type="button" id="cp" style="display:none">Kopírovat</button>
+</form></div></section>
 
-<footer><span class="brand"><span>VIXENS</span></span><p>Los Santos · otevřeno od soumraku do svítání</p></footer>
-<div id="spot"></div><script src="script.js"></script></body></html>
+<div id="spot"></div>
+<footer>VIXENS CABARET &middot; LOS SANTOS</footer>
+
+<script>
+var EV=[["Pá 21:00","Neon Friday","Hlavní show večera s hostující tanečnicí a DJ setem."],["So 22:00","Velvet Night","Burleskní program a koktejly za zvýhodněnou cenu."],["Ne 20:00","Ladies Night","Speciální nabídka a zvláštní překvapení pro dámy."]];
+document.getElementById('events').innerHTML=EV.map(function(e){return '<div class="card"><div class="date">'+e[0]+'</div><h3>'+e[1]+'</h3><p>'+e[2]+'</p></div>'}).join('');
+var M={"Koktejly":[["Vixen Kiss","Vodka, malina, limetka, prosecco","$180"],["Velvet Rose","Gin, růžová voda, citron","$160"],["Midnight Fox","Rum, ostružina, zázvor","$170"]],
+"Šampaňské":[["Moët Brut","Láhev 0,75 l","$1 400"],["Veuve Clicquot","Láhev 0,75 l","$1 900"],["Dom Pérignon","Láhev 0,75 l","$4 200"]],
+"Nealko":[["Pink Fizz","Malina, tonic, máta","$80"],["Fox Lemonade","Citrón, med, zázvor","$70"],["Espresso","Dvojité","$50"]]};
+var tb=document.getElementById('tabs'),mn=document.getElementById('menu');
+function show(k){Array.prototype.forEach.call(tb.children,function(b){b.classList.toggle('on',b.textContent===k)});
+mn.innerHTML=M[k].map(function(i){return '<div class="item"><div><b>'+i[0]+'</b><span class="d">'+i[1]+'</span></div><div class="p">'+i[2]+'</div></div>'}).join('')}
+Object.keys(M).forEach(function(k){var b=document.createElement('button');b.className='tab';b.textContent=k;b.onclick=function(){show(k)};tb.appendChild(b)});
+show('Koktejly');
+var out=document.getElementById('out'),cp=document.getElementById('cp'),txt='';
+document.getElementById('f').onsubmit=function(e){e.preventDefault();
+txt='Rezervace Vixens\nJméno: '+n.value+'\nTyp: '+t.value+'\nHostů: '+g.value+'\nTermín: '+(d.value||'neuvedeno')+'\nPoznámka: '+(m.value||'-');
+out.textContent=txt;out.style.display='block';cp.style.display='inline-block'};
+cp.onclick=function(){try{navigator.clipboard.writeText(txt);cp.textContent='Zkopírováno'}catch(x){cp.textContent='Zkopíruj ručně'}};
+var TM=[["V","Valentina","Hlavní hvězda"],["S","Scarlett","Burleska"],["R","Roxy","Tanec"],["M","Madame Noir","Vedení podniku"]];
+document.getElementById('team').innerHTML=TM.map(function(t){return '<div class="card team"><div class="mono">'+t[0]+'</div><h3>'+t[1]+'</h3><small>'+t[2]+'</small></div>'}).join('');
+addEventListener('pointermove',function(e){var s=document.getElementById('spot');s.style.setProperty('--x',e.clientX+'px');s.style.setProperty('--y',e.clientY+'px')});
+</script>
+</body>
+</html>
